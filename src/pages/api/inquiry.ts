@@ -10,7 +10,7 @@ export const prerender = false;
 
 // Testing inbox. For production, change this to daneavaughnbounty@gmail.com
 // or set the INQUIRY_TO_EMAIL environment variable.
-const DEFAULT_RECIPIENT = "flvckopxdin@gmail.com";
+const DEFAULT_RECIPIENT = "daneavaughnbounty@gmail.com";
 const DEFAULT_FROM = "Cajun Gypsy <dane.shop@industriebr.com>";
 
 type InquiryItem = {
