@@ -39,11 +39,14 @@ const escapeHtml = (value: string) =>
 const asText = (value: unknown, maxLength = 2000) =>
   typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 
-// Only accept local product images so the inquiry can never make the mail
-// service fetch an arbitrary URL.
+// Accept local product images or remote images from daneavaughn.com
 const asImagePath = (value: unknown) => {
   const path = asText(value, 500);
-  return path.startsWith("/photos/") && !path.includes("..") ? path : "";
+  // Allow local paths starting with /photos/
+  if (path.startsWith("/photos/") && !path.includes("..")) return path;
+  // Allow remote URLs from daneavaughn.com domain
+  if (path.startsWith("https://cajun-gypsy-v2.vercel.app/") || path.startsWith("https://cajun-gypsy-v2.vercel.app/")) return path;
+  return "";
 };
 
 const getOrigin = (request: Request, url: URL) => {

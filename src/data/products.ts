@@ -24,7 +24,7 @@ export const products: Product[] = [
     slug: "artwork-1",
     title: "Artwork 1",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-01.jpg",
+    mainImg: "/photos/artworks/artwork-01.webp",
     dimensions: "35.5w x 51.5h",
   },
   {
@@ -32,7 +32,7 @@ export const products: Product[] = [
     slug: "artwork-2",
     title: "Artwork 2",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-02.jpg",
+    mainImg: "/photos/artworks/artwork-02.webp",
     dimensions: "65w x 62h",
   },
   {
@@ -40,7 +40,7 @@ export const products: Product[] = [
     slug: "artwork-3",
     title: "Artwork 3",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-03.jpg",
+    mainImg: "/photos/artworks/artwork-03.webp",
     dimensions: "65w x 59h",
   },
   {
@@ -48,7 +48,7 @@ export const products: Product[] = [
     slug: "artwork-4",
     title: "Artwork 4",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-04.jpg",
+    mainImg: "/photos/artworks/artwork-04.webp",
     dimensions: "72w x 65h",
   },
   {
@@ -56,7 +56,7 @@ export const products: Product[] = [
     slug: "artwork-5",
     title: "Artwork 5",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-5.jpg",
+    mainImg: "/photos/artworks/artwork-5.webp",
     dimensions: "70w x 65h",
   },
   {
@@ -64,7 +64,7 @@ export const products: Product[] = [
     slug: "artwork-6",
     title: "Artwork 6",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-6.jpg",
+    mainImg: "/photos/artworks/artwork-6.webp",
     dimensions: "72w x 64h",
   },
   {
@@ -72,7 +72,7 @@ export const products: Product[] = [
     slug: "artwork-7",
     title: "Artwork 7",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-7.jpg",
+    mainImg: "/photos/artworks/artwork-7.webp",
     dimensions: "65w x 46h",
   },
   {
@@ -80,7 +80,7 @@ export const products: Product[] = [
     slug: "artwork-8",
     title: "Artwork 8",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-8.jpg",
+    mainImg: "/photos/artworks/artwork-8.webp",
     dimensions: "72w x 66h",
   },
   {
@@ -88,7 +88,7 @@ export const products: Product[] = [
     slug: "artwork-9",
     title: "Artwork 9",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-9.jpg",
+    mainImg: "/photos/artworks/artwork-9.webp",
     dimensions: "71w x 57h",
   },
   {
@@ -96,7 +96,7 @@ export const products: Product[] = [
     slug: "artwork-10",
     title: "Artwork 10",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-10.jpg",
+    mainImg: "/photos/artworks/artwork-10.webp",
     dimensions: "71w x 65h",
   },
   {
@@ -104,7 +104,7 @@ export const products: Product[] = [
     slug: "artwork-11",
     title: "Artwork 11",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-11.jpg",
+    mainImg: "/photos/artworks/artwork-11.webp",
     dimensions: "62w x 46h",
   },
   {
@@ -112,7 +112,7 @@ export const products: Product[] = [
     slug: "artwork-12",
     title: "Artwork 12",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-12.jpg",
+    mainImg: "/photos/artworks/artwork-12.webp",
     dimensions: "72w x 65h",
   },
   {
@@ -120,7 +120,7 @@ export const products: Product[] = [
     slug: "artwork-13",
     title: "Artwork 13",
     category: "Artworks",
-    mainImg: "/photos/artworks/artwork-13.jpg",
+    mainImg: "/photos/artworks/artwork-13.webp",
     dimensions: "104w x 72h",
   }
 ];
