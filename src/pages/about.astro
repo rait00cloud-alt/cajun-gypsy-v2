@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StorySection from '../components/containers/StorySection';
+---
+
+<Layout title="About">
+	<div class="w-full overflow-hidden bg-white">
+		<StorySection client:load/>
+	</div>
+</Layout>

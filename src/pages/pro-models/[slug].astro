@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProModelDetail from '../../components/proModels/ProModelDetail';
+import { proModels } from '../../data/proModels';
+
+const { slug } = Astro.params as { slug: string };
+const model = proModels.find((m) => m.slug === slug);
+
+if (!model) {
+	return Astro.redirect('/pro-models');
+}
+---
+
+<Layout title={`${model.title} | Cajun Gypsy`} hideFooter>
+	<div class="w-full overflow-hidden bg-white h-full flex justify-center items-center">
+		<div class="pt-8 sm:pt-12">
+			<ProModelDetail id={slug} client:load />
+		</div>
+	</div>
+</Layout>

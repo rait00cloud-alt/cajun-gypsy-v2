@@ -1,0 +1,14 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PaintingDetailWithCart from '../../components/paintings/PaintingDetailWithCart';
+import { products } from '../../data/products';
+
+const { id } = Astro.params as { id: string };
+const painting = products.find((p) => p.slug === id);
+---
+
+<Layout title={painting ? `${painting.title} | Cajun Gypsy` : "Cajun Gypsy"} hideFooter>
+	<div class="w-full overflow-hidden bg-white">
+		<PaintingDetailWithCart id={id} client:load />
+	</div>
+</Layout>

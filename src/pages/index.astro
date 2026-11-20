@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroSlideshow from '../components/HeroSlideshow';
+import PaintingsSection from '../components/containers/PaintingsSection';
+import PaintingsHomeSection from '../components/paintings/PaintingsHomeSection';
+---
+
+<Layout title="Cajun Gypsy">
+	<div class="w-full overflow-hidden bg-white">
+		<div class="h-[800px] sm:h-[400px] bg-white  flex relative justify-center items-center">
+			<div class="flex flex-col absolute top-4 left-3">
+				<h1 class="font-helvetica text-black/80 font-[800] uppercase text-4xl tracking-tight">Cajun Gypsy</h1>
+				<h1 class="font-helvetica text-black/80 font-[800] text-4xl tracking-tight">Los Angeles, California</h1>
+				<h1 class="font-helvetica text-black/80 font-[800] text-4xl tracking-tight">Info</h1>
+			</div>
+			<img src="/logos/sign.png" class="max-w-40 relative sm:pt-60"/>
+			</div>
+			
+					
+		</div>
+			
+		<div class="flex flex-row relative overflow-hidden">
+			<HeroSlideshow client:load/>
+		</div>
+
+		<PaintingsHomeSection client:load/>
+	</div>
+
+	</Layout>
+</Layout>
