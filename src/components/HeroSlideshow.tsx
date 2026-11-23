@@ -24,23 +24,7 @@ const HeroSlideshow = () => {
          -translate-x-26
          sm:translate-x-28
          gap-2 px-6 sm:px-0 relative z-60">
-           <a href='/paintings'
-             className="bg-white min-w-48 flex justify-center items-center  px-4 py-3 transition-colors hover:bg-neutral-100 text-black"
-           >
-             <h1 
-             className="font-helvetica font-[100] text-black">
-               SHOP NEW PAINTINGS
-             </h1>
-           </a>
-
-            <a
-            href='/pro-models'
-             className="bg-white min-w-48 flex justify-center items-center  px-4 py-3 transition-colors hover:bg-neutral-100 text-black"
-           >
-             <h1 className="font-helvetica font-[100] text-black">
-               SHOP PRO MODELS
-             </h1>
-           </a>
+        
          </div>
        </div>
     </div>

@@ -46,9 +46,9 @@ export default function PaintingDetail({ id }: { id: string }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
-      className="w-full bg-white text-black min-h-screen"
+      className="w-full bg-white text-black"
     >
-      <div className="flex min-h-screen flex-col items-center justify-center gap-8 pt-16 sm:pt-8">
+      <div className="flex flex-col items-center justify-center h-[90vh] sm:h-full gap-8 sm:gap-4 pt-16 sm:pt-0">
         {/* Image */}
         <div className="relative w-full flex justify-center px-4">
           {images.length > 1 ? (
@@ -84,49 +84,57 @@ export default function PaintingDetail({ id }: { id: string }) {
               >
                 <ChevronRight size={32} />
               </button>
-
-              {/* Dots */}
-              <div className="flex justify-center items-center gap-3 mt-4">
-                {images.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => emblaApi?.scrollTo(i)}
-                    aria-label={`Go to image ${i + 1}`}
-                    className={`h-1.5 transition-all cursor-pointer rounded-full ${
-                      i === selectedIndex ? "w-1.5 h-1.5 bg-black" : "w-1.5 h-1.5 bg-black/30 hover:bg-black/60"
-                    }`}
-                  />
-                ))}
-              </div>
             </>
           ) : (
-            <img src={images[0]} alt={product.title} className="w-full max-w-2xl sm:max-w-sm h-auto object-contain" />
+            <img src={images[0]} alt={product.title} className="w-full max-w-2xl sm:max-w-sm object-contain" />
           )}
         </div>
 
         {/* Details */}
-        <div className="flex flex-col items-center gap-2 px-6 w-full max-w-md">
-          <h1 className="font-helvetica font-[800] uppercase tracking-tight text-sm text-center pt-4 sm:pt-0">
+        <div className="flex flex-col items-center justify-center gap-2 
+        px-6 w-full max-w-md">
+          <h1 className="font-helvetica font-[800] uppercase 
+          tracking-tight text-md text-center pt-4 sm:pt-0">
             {product.title}
           </h1>
 
-          <p className="font-helvetica text-lg font-[400] text-center">Price on request</p>
-
+          <div className="flex flex-col gap-2 sm:hidden block">
+        <p className="font-helvetica text-sm sm:text-xs font-[400] text-center">Mixed media acrylic</p>
+        
           {product.dimensions && (
-            <div className="font-helvetica text-xs font-[400] text-center text-black/60 leading-relaxed">
+            <div className="font-helvetica text-sm  sm:text-xs font-[400] gap-1 flex  flex-col
+            text-center text-black leading-relaxed">
               <p>{product.dimensions}</p>
               <p>unstretched</p>
             </div>
           )}
+          </div>
 
+
+       <div className="flex-row justify-center items-center gap-4 hidden sm:flex">
+        <p className="font-helvetica text-sm font-[400] text-center">Mixed media acrylic</p>
+        
+          {product.dimensions && (
+            <div className="font-helvetica text-sm font-[400] gap-1 flex  flex-row
+            text-center text-black leading-relaxed">
+              <p>{product.dimensions}</p>•
+              <p>unstretched</p>
+            </div>
+          )}
+          </div>
+
+            <p className="font-helvetica text-md font-[500] text-center">Price upon inquiry</p>
+
+        
           <div className="pt-8 sm:pt-0 w-full">
             <AddToCartButton onClick={handleAddToCart} label="Add to inquiry" />
           </div>
+          
         </div>
 
         <a
           href="/paintings"
-          className="mt-8 mb-8 font-helvetica text-xs font-[700] uppercase tracking-widest text-black/60 hover:text-black transition-colors cursor-pointer"
+          className="pb-4 font-helvetica text-xs font-[700] uppercase tracking-widest text-black/60 hover:text-black transition-colors cursor-pointer"
         >
           Back to paintings
         </a>
@@ -153,7 +161,7 @@ function AddToCartButton({ onClick, label }: { onClick: () => void; label: strin
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       aria-live="polite"
-      className="w-full flex items-center justify-center gap-2 text-black py-4 sm:py-8 font-helvetica font-[400] uppercase tracking-tight text-sm transition-colors cursor-pointer"
+      className="w-full flex items-center justify-center gap-2 text-black py-4 sm:py-2 font-helvetica font-[400] uppercase tracking-tight text-sm transition-colors cursor-pointer"
     >
       <AnimatePresence mode="wait" initial={false}>
         {added ? (

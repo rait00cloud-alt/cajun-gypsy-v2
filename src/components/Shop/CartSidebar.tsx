@@ -55,6 +55,16 @@ export default function CartSidebar() {
     return () => clearTimeout(timeout);
   }, [isCartOpen]);
 
+  // Prevent the page behind the drawer from scrolling while the cart is open.
+  useEffect(() => {
+    if (!isCartOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isCartOpen]);
+
   const itemsForInquiry: InquiryItem[] = cartItems.map((item) => ({
     title: item.title,
     color: item.selectedVariantColor,

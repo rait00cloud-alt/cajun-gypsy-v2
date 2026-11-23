@@ -22,7 +22,7 @@ export const products: Product[] = [
   {
     id: 1,
     slug: "artwork-1",
-    title: "Artwork 1",
+    title: "Untitled NO°.1",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-01.webp",
     dimensions: "35.5w x 51.5h",
@@ -30,7 +30,7 @@ export const products: Product[] = [
   {
     id: 2,
     slug: "artwork-2",
-    title: "Artwork 2",
+    title: "Untitled NO°.2",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-02.webp",
     dimensions: "65w x 62h",
@@ -38,7 +38,7 @@ export const products: Product[] = [
   {
     id: 3,
     slug: "artwork-3",
-    title: "Artwork 3",
+    title: "Untitled NO°.3",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-03.webp",
     dimensions: "65w x 59h",
@@ -46,7 +46,7 @@ export const products: Product[] = [
   {
     id: 4,
     slug: "artwork-4",
-    title: "Artwork 4",
+    title: "Untitled NO°.4",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-04.webp",
     dimensions: "72w x 65h",
@@ -54,7 +54,7 @@ export const products: Product[] = [
   {
     id: 5,
     slug: "artwork-5",
-    title: "Artwork 5",
+    title: "Untitled NO°.5",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-5.webp",
     dimensions: "70w x 65h",
@@ -62,7 +62,7 @@ export const products: Product[] = [
   {
     id: 6,
     slug: "artwork-6",
-    title: "Artwork 6",
+    title: "Untitled NO°.6",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-6.webp",
     dimensions: "72w x 64h",
@@ -70,7 +70,7 @@ export const products: Product[] = [
   {
     id: 7,
     slug: "artwork-7",
-    title: "Artwork 7",
+    title: "Untitled NO°.7",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-7.webp",
     dimensions: "65w x 46h",
@@ -78,7 +78,7 @@ export const products: Product[] = [
   {
     id: 8,
     slug: "artwork-8",
-    title: "Artwork 8",
+    title: "Untitled NO°.8",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-8.webp",
     dimensions: "72w x 66h",
@@ -86,7 +86,7 @@ export const products: Product[] = [
   {
     id: 9,
     slug: "artwork-9",
-    title: "Artwork 9",
+    title: "Untitled NO°.9",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-9.webp",
     dimensions: "71w x 57h",
@@ -94,7 +94,7 @@ export const products: Product[] = [
   {
     id: 10,
     slug: "artwork-10",
-    title: "Artwork 10",
+    title: "Untitled NO°.10",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-10.webp",
     dimensions: "71w x 65h",
@@ -102,7 +102,7 @@ export const products: Product[] = [
   {
     id: 11,
     slug: "artwork-11",
-    title: "Artwork 11",
+    title: "Untitled NO°.11",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-11.webp",
     dimensions: "62w x 46h",
@@ -110,7 +110,7 @@ export const products: Product[] = [
   {
     id: 12,
     slug: "artwork-12",
-    title: "Artwork 12",
+    title: "Untitled NO°.12",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-12.webp",
     dimensions: "72w x 65h",
@@ -118,7 +118,7 @@ export const products: Product[] = [
   {
     id: 13,
     slug: "artwork-13",
-    title: "Artwork 13",
+    title: "Untitled NO°.13",
     category: "Artworks",
     mainImg: "/photos/artworks/artwork-13.webp",
     dimensions: "104w x 72h",

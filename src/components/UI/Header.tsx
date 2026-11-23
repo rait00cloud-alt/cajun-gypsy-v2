@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Search, User, X } from "lucide-react";
+import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { useCart } from "../Shop/CartContext";
+import { searchSite, type SearchResultType } from "../../lib/search";
 
 const NAV_ITEMS: { key: string; path: string; label: string }[] = [
   { key: "home", path: "/", label: "Home" },
@@ -10,6 +11,12 @@ const NAV_ITEMS: { key: string; path: string; label: string }[] = [
   { key: "jewelry", path: "/jewelry", label: "Jewelry" },
   { key: "about", path: "/about", label: "About" },
 ];
+
+const RESULT_TYPE_LABELS: Record<SearchResultType, string> = {
+  painting: "Painting",
+  "pro-model": "Pro Model",
+  page: "Page",
+};
 
 const HeaderComponent = () => {
   const { cartItems, openCart } = useCart();
@@ -72,13 +79,7 @@ const HeaderComponent = () => {
   }, []);
 
   const normalizedQuery = query.trim().toLowerCase();
-  const results = normalizedQuery
-    ? [] // products.filter((product) =>
-    //   `${product.title} ${product.category}`
-    //     .toLowerCase()
-    //     .includes(normalizedQuery)
-    // )
-    : [];
+  const results = useMemo(() => searchSite(query), [query]);
 
   const iconButtonClass =
     "flex h-10 w-10 items-center justify-center text-black transition-colors hover:bg-black/5 cursor-pointer";
@@ -121,13 +122,7 @@ const HeaderComponent = () => {
             >
               <Search size={20} strokeWidth={1.75} />
             </button>
-            <button
-              aria-label="Account"
-              title="Account"
-              className={iconButtonClass}
-            >
-              <User size={20} strokeWidth={1.75} />
-            </button>
+        
             <button
               onClick={openCart}
               aria-label="Open cart"
@@ -247,15 +242,72 @@ const HeaderComponent = () => {
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search products..."
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && results[0]) {
+                        window.location.href = results[0].url;
+                      }
+                    }}
+                    placeholder="Search paintings, pro models, pages..."
                     className="w-full bg-transparent font-helvetica text-2xl font-[500] uppercase tracking-tight placeholder:text-black/20 focus:outline-none md:text-4xl"
                   />
                 </div>
 
                 {normalizedQuery ? (
-                  <p className="mt-8 font-helvetica text-xs uppercase tracking-widest text-black/40">
-                    No results for “{query.trim()}”
-                  </p>
+                  results.length > 0 ? (
+                    <div className="mt-8">
+                      <p className="font-helvetica text-[10px] font-[500] uppercase tracking-widest text-black/40">
+                        {results.length} {results.length === 1 ? "result" : "results"}
+                      </p>
+                      <ul className="mt-3 border-t border-black/10">
+                        {results.map((result) => (
+                          <li key={result.id} className="border-b border-black/10">
+                            <a
+                              href={result.url}
+                              onClick={closeSearch}
+                              className="group flex items-center gap-4 py-4 transition-colors hover:bg-black/[0.03]"
+                            >
+                              {result.image ? (
+                                <img
+                                  src={result.image}
+                                  alt=""
+                                  aria-hidden="true"
+                                  loading="lazy"
+                                  className="h-16 w-16 shrink-0 object-cover"
+                                />
+                              ) : (
+                                <span className="flex h-16 w-16 shrink-0 items-center justify-center border border-black/10 text-black/30">
+                                  <Search size={18} strokeWidth={1.5} />
+                                </span>
+                              )}
+                              <span className="min-w-0 flex-1">
+                                <span className="block font-helvetica text-[10px] font-[500] uppercase tracking-widest text-black/40">
+                                  {RESULT_TYPE_LABELS[result.type]}
+                                  {result.subtitle ? ` · ${result.subtitle}` : ""}
+                                </span>
+                                <span className="mt-1 block truncate font-helvetica text-base font-[700] uppercase tracking-tight">
+                                  {result.title}
+                                </span>
+                                {result.description && (
+                                  <span className="mt-1 line-clamp-1 block font-helvetica text-xs leading-relaxed text-black/50">
+                                    {result.description}
+                                  </span>
+                                )}
+                              </span>
+                              <ArrowUpRight
+                                size={18}
+                                strokeWidth={1.5}
+                                className="shrink-0 text-black/30 transition-colors group-hover:text-black"
+                              />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : (
+                    <p className="mt-8 font-helvetica text-xs uppercase tracking-widest text-black/40">
+                      No results for “{query.trim()}”
+                    </p>
+                  )
                 ) : (
                   <div className="mt-8">
                     <p className="font-helvetica text-[10px] font-[500] uppercase tracking-widest text-black/40">

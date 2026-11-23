@@ -24,7 +24,7 @@ export default function StorySection() {
 
   return (
     <>
-      <section id="story" className="bg-white text-black px-4 md:px-12 lg:px-24 py-16 md:py-8">
+      <section id="story" className="bg-white text-black px-4 md:px-8  py-4 sm:py-16 md:py-8">
 
         {/* TITLE */}
         <h2 className="font-helvetica font-[800] uppercase tracking-tight text-3xl md:text-5xl mb-8">

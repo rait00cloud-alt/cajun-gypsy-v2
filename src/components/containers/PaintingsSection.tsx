@@ -15,9 +15,9 @@ export default function PaintingsSection({ initialPath = "/" }: { initialPath?: 
   const isArtworksPage = pathname === "/paintings";
 
   return (
-    <div className="p-6 ">
+    <div className="sm:p-8 p-4 ">
       {isArtworksPage && (
-        <div className="flex flex-col gap-3 pb-8 sm:pb-12 sm:px-4">
+        <div className="flex flex-col gap-3 pb-8 sm:pb-12 ">
           <RevealBlur>
             <h1 className="font-helvetica font-[800] uppercase tracking-tight text-3xl sm:text-5xl text-black">
               Paintings

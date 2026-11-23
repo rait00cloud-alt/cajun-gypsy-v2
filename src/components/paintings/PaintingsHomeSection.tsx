@@ -15,12 +15,12 @@ export default function PaintingsHomeSection({ initialPath = "/" }: { initialPat
   const isArtworksPage = pathname === "/paintings";
 
   return (
-    <div className=" p-4 sm:p-0 sm:-translate-y-16">
+    <div className=" p-4 sm:p-0 sm:-translate-y-16 ">
      
 
       {/* Home — grid with artwork name and price under the artwork */}
       {!isArtworksPage && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:px-8">
           {products.map((painting: Product, index) => (
             <a
               key={painting.slug}

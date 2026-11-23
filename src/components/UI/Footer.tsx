@@ -28,6 +28,7 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-4">
             <a
+            target="_blank"
               href="https://www.facebook.com/p/Dane-Vaughn-100044512116437/"
               aria-label="Facebook"
               className="text-black hover:text-black/60 transition-colors"
@@ -37,6 +38,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
+            target="_blank"
               href="https://www.instagram.com/danevaughn/"
               aria-label="Instagram"
               className="text-black hover:text-black/60 transition-colors"
@@ -61,7 +63,7 @@ export default function Footer() {
       {/* Legal */}
       <div className="flex flex-col gap-1 md:text-right px-4 pt-8 sm:px-28">
         <div className="bg-black/10 w-full h-0.5" />
-        <p className="text-black/40 text-xs font-helvetica font-[300] sm:pt-4">© Cajun Gypsy</p>
+        <p className="text-black/40 text-xs font-helvetica font-[300] sm:pt-4">© Dane Vaughn</p>
         <p className="text-black/40 text-xs font-helvetica font-[300]">New Orleans, Louisiana</p>
       </div>
     </footer>
