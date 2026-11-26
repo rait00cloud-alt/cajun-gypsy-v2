@@ -30,8 +30,9 @@ Inquiries are sent from `src/pages/api/inquiry.ts` with [Resend](https://resend.
 
 1. Copy `.env.example` to `.env`.
 2. Add your `RESEND_API_KEY`.
-3. Verify the `industriebr.com` domain in Resend so `dane.shop@industriebr.com` can send mail.
-4. While testing, `INQUIRY_TO_EMAIL` defaults to `flvckopxdin@gmail.com`. Set it to `daneavaughnbounty@gmail.com` when the site goes live.
+3. Verify the `industriebr.com` domain in Resend so `dane.shop@industriebr.com` can send mail. For best deliverability, verify `danevaughn.com` instead and set `INQUIRY_FROM_EMAIL` to an address on that same domain.
+4. Set `INQUIRY_IMAGE_BASE_URL` to the public site URL that serves `/photos/...` (defaults to `https://danevaughn.com`).
+5. While testing, `INQUIRY_TO_EMAIL` defaults to `daneavaughnbounty@gmail.com`. Adjust it for local testing if needed.
 
 On Vercel, add the same environment variables in **Project → Settings → Environment Variables**.
 

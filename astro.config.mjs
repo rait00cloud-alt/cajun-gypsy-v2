@@ -26,6 +26,11 @@ export default defineConfig({
         access: 'secret',
         optional: true,
       }),
+      INQUIRY_IMAGE_BASE_URL: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
     },
   },
   

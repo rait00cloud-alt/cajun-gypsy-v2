@@ -3,6 +3,7 @@ import {
   RESEND_API_KEY,
   INQUIRY_TO_EMAIL,
   INQUIRY_FROM_EMAIL,
+  INQUIRY_IMAGE_BASE_URL,
 } from "astro:env/server";
 import { Resend } from "resend";
 
@@ -12,6 +13,15 @@ export const prerender = false;
 // or set the INQUIRY_TO_EMAIL environment variable.
 const DEFAULT_RECIPIENT = "daneavaughnbounty@gmail.com";
 const DEFAULT_FROM = "Cajun Gypsy <dane.shop@industriebr.com>";
+const DEFAULT_IMAGE_BASE_URL = "https://danevaughn.com";
+
+// Images in inquiry e-mails should be loaded from the public site, not from
+// whichever host happened to receive the API request.
+const IMAGE_HOSTS = new Set([
+  "danevaughn.com",
+  "www.danevaughn.com",
+  "cajun-gypsy-v2.vercel.app",
+]);
 
 type InquiryItem = {
   title?: unknown;
@@ -39,37 +49,27 @@ const escapeHtml = (value: string) =>
 const asText = (value: unknown, maxLength = 2000) =>
   typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 
-// Accept local product images or remote images from daneavaughn.com
-const asImagePath = (value: unknown) => {
-  const path = asText(value, 500);
-  // Allow local paths starting with /photos/
-  if (path.startsWith("/photos/") && !path.includes("..")) return path;
-  // Allow remote URLs from daneavaughn.com domain
-  if (path.startsWith("https://cajun-gypsy-v2.vercel.app/") || path.startsWith("https://cajun-gypsy-v2.vercel.app/")) return path;
-  return "";
-};
+// Accept local product images or full URLs from a known image host.
+const asImage = (value: unknown) => {
+  const image = asText(value, 500);
+  if (image.startsWith("/photos/") && !image.includes("..")) return image;
 
-const getOrigin = (request: Request, url: URL) => {
-  const host = (
-    request.headers.get("x-forwarded-host") ||
-    request.headers.get("host") ||
-    ""
-  )
-    .split(",")[0]
-    .trim();
-  const proto = (
-    request.headers.get("x-forwarded-proto") ||
-    url.protocol.replace(":", "")
-  )
-    .split(",")[0]
-    .trim();
-  return host ? `${proto}://${host}` : url.origin;
+  try {
+    const parsed = new URL(image);
+    if (parsed.protocol === "https:" && IMAGE_HOSTS.has(parsed.hostname)) {
+      return parsed.href;
+    }
+  } catch {
+    // Not a valid URL.
+  }
+
+  return "";
 };
 
 const isValidEmail = (value: string) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
-export const POST: APIRoute = async ({ request, url }) => {
+export const POST: APIRoute = async ({ request }) => {
   let body: InquiryBody;
 
   try {
@@ -91,7 +91,7 @@ export const POST: APIRoute = async ({ request, url }) => {
           title: asText(item?.title, 200),
           color: asText(item?.color, 80),
           quantity: Math.min(Math.max(Number(item?.quantity) || 1, 1), 99),
-          image: asImagePath(item?.image),
+          image: asImage(item?.image),
         }))
         .filter((item) => item.title)
     : [];
@@ -131,8 +131,13 @@ export const POST: APIRoute = async ({ request, url }) => {
   // override it, or change DEFAULT_RECIPIENT when the site goes live.
   const to = INQUIRY_TO_EMAIL || DEFAULT_RECIPIENT;
   const from = INQUIRY_FROM_EMAIL || DEFAULT_FROM;
-  const origin = getOrigin(request, url);
-  const toImageUrl = (path: string) => (path ? `${origin}${path}` : "");
+  const imageBaseUrl = (
+    INQUIRY_IMAGE_BASE_URL || DEFAULT_IMAGE_BASE_URL
+  ).replace(/\/+$/, "");
+  const toImageUrl = (image: string) => {
+    if (!image) return "";
+    return image.startsWith("/") ? `${imageBaseUrl}${image}` : image;
+  };
 
   const itemRows = items
     .map((item) => {
@@ -142,9 +147,7 @@ export const POST: APIRoute = async ({ request, url }) => {
           <td style="padding:10px 12px;border-bottom:1px solid #e5e5e5;width:88px;">
             ${
               imageUrl
-                ? `<a href="${escapeHtml(imageUrl)}" target="_blank" rel="noopener noreferrer">
-                    <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(item.title)}" width="72" height="72" style="display:block;width:72px;height:72px;object-fit:contain;border:1px solid #e5e5e5;background:#f7f7f7;" />
-                  </a>`
+                ? `<img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(item.title)}" width="72" height="72" style="display:block;width:72px;height:72px;object-fit:contain;border:1px solid #e5e5e5;background:#f7f7f7;" />`
                 : ""
             }
           </td>
@@ -159,7 +162,14 @@ export const POST: APIRoute = async ({ request, url }) => {
     })
     .join("");
 
-  const html = `
+  const html = `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>Cajun Gypsy inquiry</title>
+    </head>
+    <body style="margin:0;padding:0;background:#ffffff;">
     <div style="max-width:640px;margin:0 auto;padding:32px 24px;background:#ffffff;">
       <h1 style="margin:0 0 24px;font-family:Arial,sans-serif;font-size:22px;letter-spacing:0.02em;text-transform:uppercase;color:#111;">
         New inquiry
@@ -199,7 +209,15 @@ export const POST: APIRoute = async ({ request, url }) => {
             </div>`
           : ""
       }
+
+      <p style="margin:28px 0 0;padding-top:16px;border-top:1px solid #e5e5e5;font-family:Arial,sans-serif;font-size:12px;line-height:1.6;color:#777;">
+        Cajun Gypsy<br />
+        New Orleans, Louisiana<br />
+        This inquiry was sent from the Cajun Gypsy website.
+      </p>
     </div>
+    </body>
+    </html>
   `;
 
   const text = [
@@ -216,6 +234,10 @@ export const POST: APIRoute = async ({ request, url }) => {
     `Phone: ${phone}`,
     `E-mail: ${email}`,
     ...(message ? ["", "Message:", message] : []),
+    "",
+    "Cajun Gypsy",
+    "New Orleans, Louisiana",
+    "This inquiry was sent from the Cajun Gypsy website.",
   ].join("\n");
 
   try {
@@ -224,9 +246,12 @@ export const POST: APIRoute = async ({ request, url }) => {
       from,
       to,
       replyTo: email,
-      subject: `New inquiry from ${name}`,
+      subject: `Cajun Gypsy inquiry from ${name}`,
       html,
       text,
+      headers: {
+        "X-Entity-Ref-ID": crypto.randomUUID(),
+      },
     });
 
     if (error) {
