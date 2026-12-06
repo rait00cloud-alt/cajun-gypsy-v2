@@ -12,7 +12,7 @@ export const prerender = false;
 // Testing inbox. For production, change this to daneavaughnbounty@gmail.com
 // or set the INQUIRY_TO_EMAIL environment variable.
 const DEFAULT_RECIPIENT = "daneavaughnbounty@gmail.com";
-const DEFAULT_FROM = "Cajun Gypsy <dane.shop@industriebr.com>";
+const DEFAULT_FROM = "Painting Inquiry <inquiry@daneavaughn.com>";
 const DEFAULT_IMAGE_BASE_URL = "https://danevaughn.com";
 
 // Images in inquiry e-mails should be loaded from the public site, not from

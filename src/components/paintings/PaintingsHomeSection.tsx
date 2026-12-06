@@ -31,7 +31,7 @@ export default function PaintingsHomeSection({ initialPath = "/" }: { initialPat
                 src={painting.mainImg}
                 alt={painting.title}
                 loading="lazy"
-                className="w-full h-48 sm:h-64 object-cover transition-transform duration-300 group-hover:scale-105"
+                className="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <RevealBlur
                 delay={(index % 4) * 0.06}
@@ -70,7 +70,7 @@ export default function PaintingsHomeSection({ initialPath = "/" }: { initialPat
                   src={painting.mainImg}
                   alt={painting.title}
                   loading="lazy"
-                  className="w-full h-48 sm:h-64 object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105"
                 />
                 <RevealBlur className="p-4 flex flex-col items-center gap-1 text-center">
                   <h3 className="font-helvetica font-[800] uppercase tracking-tight text-sm text-black">

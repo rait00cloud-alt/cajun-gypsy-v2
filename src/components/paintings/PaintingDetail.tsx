@@ -41,13 +41,7 @@ export default function PaintingDetail({ id }: { id: string }) {
   };
 
   return (
-    <motion.section
-      key={product.slug}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
-      className="w-full bg-white text-black"
-    >
+    <section className="w-full bg-white text-black">
       <div className="flex flex-col items-center justify-center h-[90vh] sm:h-full gap-8 sm:gap-4 pt-16 sm:pt-0">
         {/* Image */}
         <div className="relative w-full flex justify-center px-4">
@@ -139,7 +133,7 @@ export default function PaintingDetail({ id }: { id: string }) {
           Back to paintings
         </a>
       </div>
-    </motion.section>
+    </section>
   );
 }
 
